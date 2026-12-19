@@ -32,6 +32,8 @@
 
 *Held-out test set: 9,437 shots from 388 matches. CV shows mean ± standard deviation across folds.*
 
+*How to read the metrics.* ROC AUC is the share of (goal, non-goal) shot pairs in which the model gives the goal the higher xG: 0.5 is a coin flip, 1.0 is perfect. It only checks ranking, so calibration (are 20% chances scored about one time in five?) is checked separately below. Log loss and Brier score measure the error of the probabilities themselves; lower is better.
+
 - Distance, angle and body part alone take the model most of the way. Adding context and freeze-frame features closes about **three quarters of the remaining log-loss gap** to StatsBomb's model (74% on the test set, 77% in cross-validation).
 - On the test set the two models agree closely: correlation **0.91** shot by shot.
 - Calibration is good across the range. Both models slightly under-predict the test set (940 goals against 876 for ours and 853 for StatsBomb's), because those matches converted above the long-run rate (10.0% against 9.5%).
