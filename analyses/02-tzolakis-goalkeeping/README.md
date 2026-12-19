@@ -24,12 +24,11 @@
 
 ![xGOT faced vs goals conceded](figures/xgot_vs_conceded_en.png)
 
-Turkish versions: `figures/*_tr.png`.
 
 **Reproduce.**
 ```bash
 python analyses/02-tzolakis-goalkeeping/build_snapshot.py --until 2026-12-19   # optional: rebuild snapshot/ from FotMob (~3 min)
-python analyses/02-tzolakis-goalkeeping/match_by_match.py --lang en
-python analyses/02-tzolakis-goalkeeping/goals_prevented_ranking.py --lang en
-python analyses/02-tzolakis-goalkeeping/xgot_vs_conceded.py --lang en
+python analyses/02-tzolakis-goalkeeping/match_by_match.py
+python analyses/02-tzolakis-goalkeeping/goals_prevented_ranking.py
+python analyses/02-tzolakis-goalkeeping/xgot_vs_conceded.py
 ```

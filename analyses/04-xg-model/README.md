@@ -56,7 +56,6 @@
 **Reproduce.**
 ```bash
 python analyses/04-xg-model/build_shots.py            # ~1,550 match files, about 2 minutes; add --no-cache to keep disk use low
-python analyses/04-xg-model/xg_model.py --lang en     # trains, evaluates, writes figures/ and metrics.json
-python analyses/04-xg-model/xg_model.py --lang tr
+python analyses/04-xg-model/xg_model.py              # trains, evaluates, writes figures/ and metrics.json
 ```
-Every number above is in `metrics.json`. Turkish figures: `figures/*_tr.png`.
+Every number above is in `metrics.json`.

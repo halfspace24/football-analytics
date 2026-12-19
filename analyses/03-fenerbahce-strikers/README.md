@@ -19,10 +19,9 @@
 
 This piece uses Fenerbahçe's navy and yellow instead of the default purple palette.
 
-Turkish version: `figures/fenerbahce_strikers_tr.png`.
 
 **Reproduce.**
 ```bash
 python analyses/03-fenerbahce-strikers/build_snapshot.py --until 2026-12-19   # optional: rebuild snapshot/ from FotMob
-python analyses/03-fenerbahce-strikers/strikers.py --lang en
+python analyses/03-fenerbahce-strikers/strikers.py
 ```

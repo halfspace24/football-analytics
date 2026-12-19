@@ -2,7 +2,9 @@
 
 Data-driven football analysis, mostly on the **Süper Lig** and the **Premier League**: reproducible Python code, the method behind each piece, and the published figures.
 
-Published on X as [@HalfSpace24](https://x.com/HalfSpace24) (Turkish) and on Substack.
+Published on X as [@HalfSpace24](https://x.com/HalfSpace24) (in Turkish) and on Substack.
+
+**How this repository is made.** The questions, analysis choices and interpretation are by @HalfSpace24. The code was written with AI assistance (Claude) and every step was run and checked end to end. The [Colab notebook](notebooks/run_xg_model.ipynb) runs the xG model from start to finish without any setup.
 
 ## Analyses
 
@@ -23,7 +25,6 @@ Published on X as [@HalfSpace24](https://x.com/HalfSpace24) (Turkish) and on Sub
 - **Context over raw totals.** Volume stats (saves, goals) are checked against quality-adjusted metrics such as xG, non-penalty xG, xGOT and goals prevented.
 - **Verified numbers only.** Every figure comes from a named public source. Numbers are not typed into the chart scripts: each analysis has a collection step that rebuilds them from the source for a fixed cut-off date (see *Data pipeline*).
 - **Editorial charts.** One highlight per chart, direct labels instead of legends where possible, and a consistent, colour-blind-checked palette (defined in `halfspace/style.py`).
-- **Bilingual output.** Every figure can be rendered in English or Turkish with `--lang`.
 
 ## Data pipeline
 
@@ -51,7 +52,7 @@ data/                  local cache for downloaded raw data (git-ignored)
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 # optional: add DM Sans to fonts/ (see fonts/README.md)
-python analyses/02-tzolakis-goalkeeping/goals_prevented_ranking.py --lang en
+python analyses/02-tzolakis-goalkeeping/goals_prevented_ranking.py
 ```
 
 Each script writes to `figures/` next to itself; use `--out <folder>` to write elsewhere.
