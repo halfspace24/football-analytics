@@ -21,15 +21,15 @@ Published on X as [@HalfSpace24](https://x.com/HalfSpace24) (Turkish) and on Sub
 - **Question first.** Each piece starts from one question about a team, player or match and answers it with as few charts as possible.
 - **Context over raw totals.** Volume stats (saves, goals) are checked against quality-adjusted metrics such as xG, non-penalty xG, xGOT and goals prevented.
 - **Verified numbers only.** Every figure comes from a named public source, and the collection date is recorded in each script.
-- **Editorial charts.** One highlight per chart, direct labels instead of legends where possible, and a consistent, colour-blind-checked palette ([brand guide](brand/)).
+- **Editorial charts.** One highlight per chart, direct labels instead of legends where possible, and a consistent, colour-blind-checked palette (defined in `halfspace/style.py`).
 - **Bilingual output.** Every figure can be rendered in English or Turkish with `--lang`.
 
 ## Repository layout
 
 ```
 analyses/<nn-topic>/   one folder per analysis: script(s), README (question, data, method, findings), figures/
-halfspace/style.py     shared palette, fonts, logo placement, CLI options
-brand/                 logo, banners and brand guide generators + assets
+halfspace/style.py     shared palette, fonts, logo (icon drawn in code), CLI options
+brand/assets/          logo wordmark used on the figures
 fonts/                 put DM Sans here (not redistributed, see fonts/README.md)
 data/                  local cache for downloaded raw data (git-ignored)
 ```

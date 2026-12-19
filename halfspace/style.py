@@ -22,7 +22,6 @@ FONT_DIR = Path(os.environ.get("HALFSPACE_FONT_DIR", REPO_ROOT / "fonts"))
 DATA_DIR = Path(os.environ.get("HALFSPACE_DATA_DIR", REPO_ROOT / "data"))
 ASSETS = REPO_ROOT / "brand" / "assets"
 LOGO = ASSETS / "halfspace_logo.png"
-ICON = ASSETS / "halfspace_ikon.png"
 
 # Brand colours
 BG = "#2a0030"      # background
