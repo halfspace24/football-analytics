@@ -1,6 +1,7 @@
 """Premier League goalkeepers ranked by goals prevented (xGOT faced minus goals conceded).
 
-Data: FotMob, Premier League 2026-27 season stats (collected 19 Dec 2026).
+Data: FotMob match pages, Premier League 2026-27, matchweeks 1-15
+(snapshot/goalkeepers.csv, built by build_snapshot.py).
 Usage: python goals_prevented_ranking.py [--lang en|tr] [--out DIR]
 """
 import sys
@@ -11,17 +12,20 @@ from halfspace import style as s  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
-TOP10 = [("Hornícek", 7.0), ("Verbruggen", 6.1), ("Trafford", 5.2), ("Kelleher", 4.7), ("Tzolakis", 2.7),
-         ("Alisson", 1.7), ("Suzuki", 1.6), ("E. Martínez", 0.8), ("Walton", 0.8), ("Raya", 0.8)]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snapshot_data import goalkeepers, ordinal  # noqa: E402
+
+GK = goalkeepers()
+TOP10 = [(r.name, round(r.goals_prevented, 1)) for r in GK.head(10).itertuples()]
 HIGHLIGHT = "Tzolakis"
 
 TEXT = {
     "en": dict(title="How Tzolakis ranks", sub="Hull City · Premier League 2026-27 · 15 matches",
-               cards=[("1st", "in saves", s.TXT), ("5th", "in goals prevented", s.NEON), ("2.7", "goals prevented", s.TXT)],
+               cards=[("{rs}", "in saves", s.TXT), ("{rg}", "in goals prevented", s.NEON), ("{gp}", "goals prevented", s.TXT)],
                chart="Goals prevented ranking", chart_sub="Top 10 goalkeepers · xGOT faced minus goals conceded",
                hl_label="Tzolakis (Hull City)"),
     "tr": dict(title="Tzolakis kaçıncı?", sub="Hull City · Premier Lig 2026-27 · 15 maç",
-               cards=[("1.", "Kurtarış sayısında", s.TXT), ("5.", "Engellenen golde", s.NEON), ("2.7", "Engellenen gol", s.TXT)],
+               cards=[("{rs}", "Kurtarış sayısında", s.TXT), ("{rg}", "Engellenen golde", s.NEON), ("{gp}", "Engellenen gol", s.TXT)],
                chart="Engellenen gol sıralaması", chart_sub="İlk 10 kaleci · karşılaşılan xGOT eksi yenilen gol",
                hl_label="Tzolakis (Hull City)"),
 }
@@ -30,6 +34,10 @@ TEXT = {
 def main():
     args = s.cli(__doc__.splitlines()[0])
     t = TEXT[args.lang]
+    me = GK[GK.name == HIGHLIGHT].iloc[0]
+    vals = dict(rs=ordinal(me.rank_saves, args.lang), rg=ordinal(me.rank_goals_prevented, args.lang),
+                gp=f"{me.goals_prevented:.1f}")
+    t["cards"] = [(v.format(**vals), label, c) for v, label, c in t["cards"]]
     s.setup_fonts()
     fig = plt.figure(figsize=(16, 9), dpi=100, facecolor=s.BG)
     s.add_logo(fig)

@@ -2,7 +2,7 @@
 
 **Question.** Fenerbahçe drew 0-0 at Kasımpaşa (Süper Lig, matchweek 16) despite 21 shots and 2.05 xG. Is this a one-off, or a pattern in how Vedat Muriqi and Romelu Lukaku convert chances?
 
-**Data.** FotMob match and player statistics, Süper Lig 2026-27, first 16 matchweeks (collected 19 December 2026). Transfer fees and wages come from press reports (not officially confirmed) and are used only in the written piece, not in the chart.
+**Data.** FotMob match pages, Süper Lig 2026-27, matchweeks 1-16 (Fenerbahçe's 16 matches before 19 December 2026). `build_snapshot.py` collects and cleans them into `snapshot/strikers_matches.csv` (one row per Muriqi or Lukaku appearance: minutes, shots, non-penalty xG and goals, penalties) and `snapshot/team_matches.csv` (Fenerbahçe's shots, xG, shots on target and xGOT per match). Non-penalty xG is summed shot by shot from the shot map, so the totals carry no per-match rounding. The chart script reads only these tables. Transfer fees and wages come from press reports (not officially confirmed) and are used only in the written piece, not in the chart.
 
 **Method.**
 - Non-penalty xG and goals per player, so that penalties do not mask open-play finishing. Muriqi did not score either of his two league penalties.
@@ -23,5 +23,6 @@ Turkish version: `figures/fenerbahce_strikers_tr.png`.
 
 **Reproduce.**
 ```bash
+python analyses/03-fenerbahce-strikers/build_snapshot.py --until 2026-12-19   # optional: rebuild snapshot/ from FotMob
 python analyses/03-fenerbahce-strikers/strikers.py --lang en
 ```

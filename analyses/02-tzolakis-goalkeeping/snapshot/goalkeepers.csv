@@ -1,0 +1,21 @@
+player_id,player,team,matches,minutes,saves,goals_conceded,xgot_faced,goals_prevented,save_pct,rank_saves,rank_goals_prevented
+1186978,Lukás Hornícek,Newcastle United,15,1350,52,20,25.03,7.03,72.2,3,1
+1131987,Bart Verbruggen,Brighton and Hove Albion,15,1350,38,11,16.12,6.12,77.6,14,2
+1187213,James Trafford,Leeds United,15,1350,49,12,17.19,5.19,80.3,5,3
+776689,Caoimhín Kelleher,Brentford,15,1350,55,13,17.7,4.7,80.9,2,4
+1072068,Konstantinos Tzolakis,Hull City,15,1350,66,14,16.71,2.71,82.5,1,5
+319784,Alisson Becker,Liverpool,15,1350,41,15,15.71,1.71,73.2,8,6
+1053679,Zion Suzuki,Aston Villa,14,1260,41,19,19.59,1.59,68.3,8,7
+512013,Christian Walton,Ipswich Town,11,990,37,21,19.79,0.79,63.8,15,8
+268375,Emiliano Martínez,Chelsea,11,975,40,22,20.78,0.78,64.5,10,9
+562727,David Raya,Arsenal,15,1330,32,12,12.77,0.77,72.7,18,10
+618878,Gianluigi Donnarumma,Manchester City,15,1350,36,20,19.55,0.55,64.3,17,11
+1341475,Antonín Kinský,Tottenham Hotspur,15,1350,37,15,13.97,-0.03,71.2,15,12
+1178602,Senne Lammens,Manchester United,15,1350,50,32,30.33,-0.67,61.0,4,13
+719330,Dean Henderson,Crystal Palace,10,900,49,25,23.15,-0.85,66.2,5,14
+181069,Matz Sels,Nottingham Forest,15,1350,32,20,18.13,-0.87,61.5,18,15
+1067256,Djordje Petrović,Bournemouth,15,1350,29,21,20.06,-0.94,58.0,20,16
+215168,Bernd Leno,Fulham,15,1350,39,20,19.03,-0.97,66.1,12,17
+1125720,Robin Roefs,Sunderland,15,1350,39,23,21.01,-1.99,62.9,12,18
+303919,Jordan Pickford,Everton,15,1350,42,21,18.76,-2.24,66.7,7,19
+1187236,Carl Rushworth,Coventry City,15,1350,40,33,24.21,-8.79,54.8,10,20

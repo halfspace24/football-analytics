@@ -1,6 +1,7 @@
 """Fenerbahçe strikers: goals vs non-penalty xG, Süper Lig 2026-27 (first 16 rounds).
 
-Data: FotMob player match stats (collected 19 Dec 2026). Penalties are excluded from xG and goals
+Data: FotMob match pages, Süper Lig matchweeks 1-16 (snapshot/strikers_matches.csv,
+built by build_snapshot.py). Penalties are excluded from xG and goals
 (Muriqi did not score either of his two league penalties).
 Usage: python strikers.py [--lang en|tr] [--out DIR]
 """
@@ -12,22 +13,34 @@ from halfspace import style as s  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
+import pandas as pd  # noqa: E402
+
+SNAPSHOT = Path(__file__).resolve().parent / "snapshot"
+FIRST_N = 6  # Muriqi's season is split after his first 6 league appearances
+
+
+APPS = pd.read_csv(SNAPSHOT / "strikers_matches.csv").sort_values("date")
+MU, LU = APPS[APPS.player == "muriqi"], APPS[APPS.player == "lukaku"]
 # (player key, period key, minutes, non-penalty xG, non-penalty goals)
-ROWS = [("muriqi", "first6", 325, 3.92, 6), ("muriqi", "last10", 520, 4.17, 2), ("lukaku", "all14", 568, 2.58, 1)]
+ROWS = [(p, k, int(g.minutes.sum()), round(g.np_xg.sum(), 2), int(g.np_goals.sum()))
+        for p, k, g in (("muriqi", "first6", MU.head(FIRST_N)), ("muriqi", "last10", MU.iloc[FIRST_N:]),
+                        ("lukaku", "all14", LU))]
+MU_LAST = ROWS[1]
+MU_PENS_MISSED = int((MU.penalties - MU.penalty_goals).sum())
 
 TEXT = {
     "en": dict(title="Where are the goals?", sub="Fenerbahçe · Süper Lig 2026-27",
-               cards=[("2", "Muriqi's goals in his\nlast 10 matches", False),
-                      ("4.17", "Non-penalty xG in\nthe same 10 matches", True),
-                      ("2", "Penalties Muriqi\nmissed", False)],
+               cards=[(f"{MU_LAST[4]}", "Muriqi's goals in his\nlast 10 matches", False),
+                      (f"{MU_LAST[3]:.2f}", "Non-penalty xG in\nthe same 10 matches", True),
+                      (f"{MU_PENS_MISSED}", "Penalties Muriqi\nmissed", False)],
                chart="Goals vs non-penalty xG", chart_sub="Muriqi and Lukaku · Süper Lig 2026-27",
                muriqi="Muriqi", lukaku="Lukaku",
                first6="First 6 matches · {m} min", last10="Last 10 matches · {m} min", all14="14 matches · {m} min",
                xg="{v:.2f} xG", goals="{v} goals", goal="{v} goal"),
     "tr": dict(title="Goller nerede?", sub="Fenerbahçe · Süper Lig 2026-27",
-               cards=[("2", "Vedat'ın son 10 maçtaki\ngol sayısı", False),
-                      ("4.17", "Aynı 10 maçta\npenaltısız xG", True),
-                      ("2", "Vedat'ın yararlanamadığı\npenaltı pozisyonu", False)],
+               cards=[(f"{MU_LAST[4]}", "Vedat'ın son 10 maçtaki\ngol sayısı", False),
+                      (f"{MU_LAST[3]:.2f}", "Aynı 10 maçta\npenaltısız xG", True),
+                      (f"{MU_PENS_MISSED}", "Vedat'ın yararlanamadığı\npenaltı pozisyonu", False)],
                chart="Gol ve penaltısız xG", chart_sub="Vedat ve Lukaku · Süper Lig 2026-27",
                muriqi="Vedat", lukaku="Lukaku",
                first6="İlk 6 maç · {m} dk", last10="Son 10 maç · {m} dk", all14="14 maç · {m} dk",
