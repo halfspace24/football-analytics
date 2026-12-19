@@ -14,6 +14,7 @@ import csv
 import json
 import math
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,8 +37,15 @@ def fetch(rel: str, cache: bool) -> list | dict:
     if path.exists():
         data = json.loads(path.read_text(encoding="utf-8"))
     else:
-        with urllib.request.urlopen(f"{BASE}/{rel}", timeout=60) as r:
-            raw = r.read()
+        for attempt in range(5):  # GitHub occasionally drops a connection under parallel downloads
+            try:
+                with urllib.request.urlopen(f"{BASE}/{rel}", timeout=60) as r:
+                    raw = r.read()
+                break
+            except OSError:
+                if attempt == 4:
+                    raise
+                time.sleep(2 ** attempt)
         data = json.loads(raw)
         if cache:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -101,8 +109,9 @@ def main():
 
     out = s.DATA_DIR / "processed" / "statsbomb_shots.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".partial")  # only replaces the final file once every match has been read
     n = 0
-    with out.open("w", newline="", encoding="utf-8") as f, ThreadPoolExecutor(args.workers) as pool:
+    with tmp.open("w", newline="", encoding="utf-8") as f, ThreadPoolExecutor(args.workers) as pool:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         for i, rows in enumerate(pool.map(work, jobs), 1):
@@ -110,6 +119,7 @@ def main():
             n += len(rows)
             if i % 200 == 0:
                 print(f"  {i}/{len(jobs)} matches, {n} shots")
+    tmp.replace(out)
     print(f"{n} shots -> {out}")
 
 
