@@ -1,0 +1,89 @@
+{
+  "n_shots": 38309,
+  "n_matches": 1551,
+  "goal_rate": 0.0952,
+  "n_train": 28872,
+  "n_test": 9437,
+  "test": {
+    "baseline": {
+      "log_loss": 0.3244,
+      "roc_auc": 0.5,
+      "brier": 0.0897
+    },
+    "geometry": {
+      "log_loss": 0.2752,
+      "roc_auc": 0.7832,
+      "brier": 0.0785
+    },
+    "full": {
+      "log_loss": 0.2605,
+      "roc_auc": 0.8114,
+      "brier": 0.0747
+    },
+    "statsbomb": {
+      "log_loss": 0.2552,
+      "roc_auc": 0.8209,
+      "brier": 0.0727
+    }
+  },
+  "test_totals": {
+    "goals": 940,
+    "xg_full": 876.2,
+    "xg_statsbomb": 852.8
+  },
+  "cv5": {
+    "geometry": {
+      "log_loss": {
+        "mean": 0.2694,
+        "sd": 0.0082
+      },
+      "roc_auc": {
+        "mean": 0.7734,
+        "sd": 0.0063
+      },
+      "brier": {
+        "mean": 0.0761,
+        "sd": 0.0028
+      }
+    },
+    "full": {
+      "log_loss": {
+        "mean": 0.2528,
+        "sd": 0.0055
+      },
+      "roc_auc": {
+        "mean": 0.8068,
+        "sd": 0.0021
+      },
+      "brier": {
+        "mean": 0.0716,
+        "sd": 0.002
+      }
+    },
+    "statsbomb": {
+      "log_loss": {
+        "mean": 0.2479,
+        "sd": 0.0061
+      },
+      "roc_auc": {
+        "mean": 0.8157,
+        "sd": 0.0025
+      },
+      "brier": {
+        "mean": 0.0699,
+        "sd": 0.0021
+      }
+    }
+  },
+  "test_corr_with_statsbomb": 0.908,
+  "context_effects": {
+    "base": 0.177,
+    "one_on_one": 0.253,
+    "def0": 0.242,
+    "first_time": 0.182,
+    "under_pressure": 0.152,
+    "volley": 0.132,
+    "def2": 0.126,
+    "header": 0.063
+  }
+}

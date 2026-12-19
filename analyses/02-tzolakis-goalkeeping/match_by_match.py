@@ -1,6 +1,7 @@
 """Tzolakis (Hull City): opponent shots on target per match, split into saves and goals.
 
-Data: ESPN match pages, Premier League 2026-27, first 15 matches (collected 19 Dec 2026).
+Data: FotMob match pages, Premier League 2026-27, first 15 matches
+(snapshot/tzolakis_matches.csv, built by build_snapshot.py).
 Usage: python match_by_match.py [--lang en|tr] [--out DIR]
 """
 import sys
@@ -11,22 +12,23 @@ from halfspace import style as s  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snapshot_data import hull_matches  # noqa: E402
+
+HM = hull_matches()
 # (opponent, Hull City score first, saves, goals conceded)
-MATCHES = [
-    ("Manchester United", "2-0", 5, 0), ("Coventry City", "1-0", 3, 0), ("Aston Villa", "0-0", 1, 0),
-    ("Chelsea", "2-2", 5, 2), ("Newcastle United", "1-2", 3, 2), ("Everton", "2-2", 4, 2),
-    ("Fulham", "0-1", 5, 1), ("Brentford", "1-1", 5, 1), ("Ipswich Town", "2-2", 1, 2),
-    ("Arsenal", "0-1", 9, 1), ("Brighton", "2-0", 7, 0), ("Crystal Palace", "3-2", 2, 2),
-    ("Nottingham Forest", "1-1", 3, 1), ("Bournemouth", "2-0", 8, 0), ("Tottenham Hotspur", "2-0", 5, 0),
-]
+MATCHES = [(r.opponent, f"{r.goals_for}-{r.goals_against}", int(r.saves), int(r.goals_conceded))
+           for r in HM.itertuples()]
+SAVES, CONCEDED = int(HM.saves.sum()), int(HM.goals_conceded.sum())
+SAVE_PCT = 100 * SAVES / (SAVES + CONCEDED)
 
 TEXT = {
     "en": dict(title="The Tzolakis wall", sub="Hull City · Premier League 2026-27 · 15 matches",
-               stats=[("66", "Saves"), ("82.5%", "Save percentage"), ("14", "Goals conceded")],
+               stats=[(f"{SAVES}", "Saves"), (f"{SAVE_PCT:.1f}%", "Save percentage"), (f"{CONCEDED}", "Goals conceded")],
                chart="Match by match: opponent shots on target", saved="Saved by Tzolakis", goal="Goal",
                note="Number next to bar: saves", xlabel="Opponent shots on target"),
     "tr": dict(title="Tzolakis duvarı", sub="Hull City · Premier Lig 2026-27 · 15 maç",
-               stats=[("66", "Kurtarış"), ("%82.5", "Kurtarma yüzdesi"), ("14", "Yenilen gol")],
+               stats=[(f"{SAVES}", "Kurtarış"), (f"%{SAVE_PCT:.1f}", "Kurtarma yüzdesi"), (f"{CONCEDED}", "Yenilen gol")],
                chart="Maç maç: kaleye gelen rakip şutları", saved="Tzolakis kurtardı", goal="Gol oldu",
                note="Çubuğun yanındaki sayı: kurtarış", xlabel="Rakibin isabetli şutları"),
 }
@@ -85,7 +87,7 @@ def main():
         fig.text(lx + 0.017, 0.864, lab, color=s.TXT, fontsize=12)
         lx += 0.13
     fig.text(0.42, 0.83, t["note"], color=s.MUT, fontsize=11)
-    fig.text(0.975, 0.025, s.signature("ESPN", args.lang), color=s.MUT, fontsize=11, ha="right")
+    fig.text(0.975, 0.025, s.signature("FotMob", args.lang), color=s.MUT, fontsize=11, ha="right")
 
     out = s.out_dir(__file__, args) / f"tzolakis_match_by_match_{args.lang}.png"
     fig.savefig(out, facecolor=s.BG)

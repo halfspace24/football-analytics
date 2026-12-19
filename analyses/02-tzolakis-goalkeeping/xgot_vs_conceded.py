@@ -1,6 +1,7 @@
 """Premier League goalkeepers: xGOT faced vs goals conceded (distance from the diagonal = goals prevented).
 
-Data: FotMob, Premier League 2026-27 season stats (collected 19 Dec 2026).
+Data: FotMob match pages, Premier League 2026-27, matchweeks 1-15
+(snapshot/goalkeepers.csv, built by build_snapshot.py).
 Usage: python xgot_vs_conceded.py [--lang en|tr] [--out DIR]
 """
 import sys
@@ -10,34 +11,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from halfspace import style as s  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snapshot_data import goalkeepers, ordinal  # noqa: E402
+
+GK = goalkeepers()
 # (goalkeeper, club, goals conceded, goals prevented). xGOT faced = conceded + prevented.
-KEEPERS = [
-    ("Hornícek", "Newcastle United", 20, 7.0), ("Verbruggen", "Brighton", 11, 6.1), ("Trafford", "Leeds United", 12, 5.2),
-    ("Kelleher", "Brentford", 13, 4.7), ("Tzolakis", "Hull City", 14, 2.7), ("Alisson", "Liverpool", 15, 1.7),
-    ("Suzuki", "Aston Villa", 19, 1.6), ("E. Martínez", "Chelsea", 22, 0.8), ("Walton", "Ipswich Town", 21, 0.8),
-    ("Raya", "Arsenal", 12, 0.8), ("Donnarumma", "Manchester City", 20, 0.6), ("Kinský", "Tottenham Hotspur", 15, 0.0),
-    ("Lammens", "Manchester United", 32, -0.7), ("Henderson", "Crystal Palace", 25, -0.8),
-    ("Petrović", "Bournemouth", 21, -0.9), ("Sels", "Nottingham Forest", 20, -0.9), ("Leno", "Fulham", 20, -1.0),
-    ("Roefs", "Sunderland", 23, -2.0), ("Pickford", "Everton", 21, -2.2), ("Rushworth", "Coventry City", 33, -8.8),
-]
+KEEPERS = [(r.name, r.club, int(r.goals_conceded), round(r.goals_prevented, 1)) for r in GK.itertuples()]
 HIGHLIGHT = "Tzolakis"
 LABELLED = {"Hornícek": (8, -22), "Verbruggen": (10, -6), "Rushworth": (-12, 10), "Lammens": (10, -16)}
 
 TEXT = {
     "en": dict(title="Most saves doesn't mean best goalkeeper", sub="Premier League 2026-27 · each dot is a goalkeeper",
                below="Conceded FEWER than xGOT", above="Conceded MORE than xGOT", diag="goals conceded = xGOT",
-               x="xGOT faced", y="Goals conceded", hl="Tzolakis (Hull City)\n+2.7 goals prevented",
-               r1="Rank in saves", r2="Rank in goals prevented", v1="1st", v2="5th"),
+               x="xGOT faced", y="Goals conceded", hl="Tzolakis (Hull City)\n{gp:+.1f} goals prevented",
+               r1="Rank in saves", r2="Rank in goals prevented"),
     "tr": dict(title="En çok kurtarış yapan, en iyi kaleci değil", sub="Premier Lig 2026-27 · her nokta bir kaleci",
                below="xGOT'tan AZ gol yiyenler", above="xGOT'tan FAZLA gol yiyenler", diag="yenilen gol = xGOT",
-               x="Karşılaşılan xGOT", y="Yenilen gol", hl="Tzolakis (Hull City)\n+2.7 engellenen gol",
-               r1="Kurtarış sayısında", r2="Engellenen golde", v1="1.", v2="5."),
+               x="Karşılaşılan xGOT", y="Yenilen gol", hl="Tzolakis (Hull City)\n{gp:+.1f} engellenen gol",
+               r1="Kurtarış sayısında", r2="Engellenen golde"),
 }
 
 
 def main():
     args = s.cli(__doc__.splitlines()[0])
     t = TEXT[args.lang]
+    me = GK[GK.name == HIGHLIGHT].iloc[0]
+    t["hl"] = t["hl"].format(gp=round(me.goals_prevented, 1))
+    t["v1"], t["v2"] = ordinal(me.rank_saves, args.lang), ordinal(me.rank_goals_prevented, args.lang)
     s.setup_fonts()
     fig = plt.figure(figsize=(16, 9), dpi=100, facecolor=s.BG)
     s.add_logo(fig)

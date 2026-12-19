@@ -16,9 +16,8 @@
 |---|---|
 | ![Turkey shot map](figures/turkey_shot_map_en.png) | ![Arda Güler passes](figures/arda_guler_passes_en.png) |
 
-Turkish versions: `figures/*_tr.png`.
 
 **Reproduce.**
 ```bash
-python analyses/01-turkey-euro-2024/turkey_euro2024.py --lang en
+python analyses/01-turkey-euro-2024/turkey_euro2024.py
 ```

@@ -228,3 +228,6 @@ fonts/*.ttf
 fonts/*.otf
 # Raw data is downloaded locally and never committed
 data/
+
+# Only English figures are published
+analyses/*/figures/*_tr.png
